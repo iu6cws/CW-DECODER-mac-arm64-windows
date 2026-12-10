@@ -3,13 +3,13 @@ CW DECODER (DeepCW + HamNoise) per Mac (Apple Silicon)
 
 Installazione
 1. Trascina CW DECODER.app nella cartella Applicazioni.
-2. L'app non e' firmata con un certificato Apple, quindi macOS dice che e'
-   "danneggiata" e non la apre. Nel Terminale togli la quarantena e firmala
-   in locale ("ad hoc"):
+2. Apri l'app. E' firmata "ad hoc" (senza certificato Apple), quindi al
+   primo avvio macOS dice che non puo' verificare lo sviluppatore. Chiudi
+   l'avviso, poi Impostazioni di Sistema > Privacy e sicurezza >
+   "Apri comunque". Basta farlo una volta.
+   Con uno zip vecchio, se macOS dice che l'app e' "danneggiata", nel
+   Terminale:
      xattr -cr "/Applications/CW DECODER.app"
-     codesign --force --deep -s - "/Applications/CW DECODER.app"
-   Se macOS la blocca ancora: tasto destro > Apri > Apri, oppure
-   Impostazioni di Sistema > Privacy e sicurezza > "Apri comunque".
 3. Al primo avvio consenti l'accesso al microfono (serve per leggere
    l'ingresso audio USB).
 

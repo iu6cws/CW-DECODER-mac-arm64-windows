@@ -123,17 +123,16 @@ Measured on a recorded QSO with QRM at 610 and 870 Hz, fed to the app as its aud
 
 ## Download
 
-**[⬇ CW-DECODER-mac-arm64.zip](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases/download/v1.4.6/CW-DECODER-mac-arm64.zip)** (≈130 MB, macOS Apple Silicon) – or see all [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases)
+**[⬇ CW-DECODER-1.5.0-mac-arm64.zip](https://github.com/iu6cws/CW-DECODER-mac-arm64-windows/releases/latest/download/CW-DECODER-1.5.0-mac-arm64.zip)** (≈130 MB, macOS Apple Silicon) – or see all [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64-windows/releases)
 
 ## Installation
 
 1. Unzip the archive and drag **`CW DECODER.app`** into the **Applications** folder.
-2. The app is not signed with an Apple Developer certificate, so macOS reports it as "damaged" and refuses to open it. In Terminal, remove the quarantine flag and give it a local ("ad hoc") signature:
+2. Open the app. It is signed ad hoc, not with an Apple Developer certificate, so on first launch macOS says it cannot verify the developer. Close the warning, go to *System Settings › Privacy & Security*, scroll down and click **Open Anyway**. You only need to do this once.
+   If you downloaded an older zip and macOS says the app is "damaged", run this in Terminal:
    ```bash
    xattr -cr "/Applications/CW DECODER.app"
-   codesign --force --deep -s - "/Applications/CW DECODER.app"
    ```
-   If macOS still blocks it, right-click the app › **Open** › **Open**, or go to *System Settings › Privacy & Security* and click **Open Anyway**.
 3. On first launch, **allow microphone access** – it is required to read the USB audio input.
 
 ## Usage
