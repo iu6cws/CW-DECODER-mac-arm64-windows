@@ -5,7 +5,7 @@
 - **[DeepCW](https://github.com/e04/web-deep-cw-decoder)** – a neural-network CW decoder
 - **[HamNoise](https://github.com/e04/HamNoise)** – a neural-network noise reduction filter for amateur radio audio
 
-The original web apps are packaged in an Electron shell, so everything runs **locally and offline**: no browser, no server, no network connection needed.
+The original web apps are packaged in an Electron shell, so everything runs **locally and offline**: no browser and no server. The network is used only to check for updates and to update the Super Check Partial file.
 
 Built by IU6CWS (Damian), JN72ib.
 
@@ -15,12 +15,46 @@ Built by IU6CWS (Damian), JN72ib.
 
 ## Download
 
-Get the app from [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases):
+Get the latest version from [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64-windows/releases/latest):
 
-- **Windows 10/11 (64-bit):** `CW-DECODER-1.6.1-win-x64.zip` from [v1.6.1](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases/tag/v1.6.1). Portable: extract the `CW DECODER-win32-x64` folder and run `CW DECODER.exe`. See [win-README.txt](win-README.txt) / [win-LEGGIMI.txt](win-LEGGIMI.txt).
-- **macOS Apple Silicon:** `CW-DECODER-mac-arm64.zip` from [v1.5.0](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases/tag/v1.5.0). See [mac-README.txt](mac-README.txt) / [mac-LEGGIMI.txt](mac-LEGGIMI.txt).
+- **macOS Apple Silicon:** `CW-DECODER-1.8.0-mac-arm64.zip`. Unzip and drag `CW DECODER.app` into Applications. See [mac-README.txt](mac-README.txt) / [mac-LEGGIMI.txt](mac-LEGGIMI.txt).
+- **Windows 10/11 (64-bit):** `CW-DECODER-1.8.0-win-x64.zip`. Portable: extract the `CW DECODER-win32-x64` folder and run `CW DECODER.exe`. See [win-README.txt](win-README.txt) / [win-LEGGIMI.txt](win-LEGGIMI.txt).
+
+From 1.7.0 on the app tells you at start-up when a newer release is available.
 
 ---
+
+## What's new in 1.8.0
+
+- **Cleaner decoded text.** Words that run together are split and broken callsigns are joined, using CW words, the Super Check Partial database, your own callsign and the callsigns already heard on their own:
+  - `F5OKBF5OKB` → `F5OKB F5OKB`
+  - `CMTCQDE` → `CMT CQ DE`
+  - `IU0OYTK` → `IU0OYT K`
+  - `IU0 OYT` → `IU0OYT`
+  - `UFBHEREIN` → `UFB HERE IN`
+  - `5NN T41` → `5NN 041`
+
+  The rules are conservative: normal words, names and towns (ANTENNA, WINDOM, ANTON, DRANGEDAL…) stay whole. You can turn it off in *Settings › Station and contest*.
+- **New line with UTC time when another station starts sending.** Stations are told apart by CW tone, speed and dah/dit weight. A new line also starts after a long pause or a frequency change. Hover over the time to see why. On weak signals a new line starts only after a pause. *Copy text* keeps the lines and the times.
+- **Sharp waterfall** (*Settings › Appearance › Waterfall style*). Dits and dahs are drawn as thin, straight lines at the exact tone frequency, with the same brightness as the classic waterfall. The background stays clean with or without HamNoise. Stations 60 Hz apart stay separate. *Classic* is still available.
+- **3 s window** in Normal mode: the waterfall moves twice as fast as with 6 s.
+- **Realistic S/N.** It is measured on the radio audio before HamNoise, as tone power against the noise 80–300 Hz away, in both Normal and Pile-up mode. With *Monitor + decoder* it used to show 50–90 dB.
+- **Pile-up: a station decoded twice** (e.g. at 775 and 1775 Hz, because of a harmonic or distortion in the audio chain) is now recognised and hidden.
+
+## What's new in 1.7.0
+
+- **Uncertain characters dimmed**, so you can see at a glance which letters the decoder is unsure about.
+- **WPM and S/N** of the station you are tuned to; in Pile-up, next to every station.
+- **Replay / re-decode the last 30 s** through the decoder's filter, with the current model, the other model or a 50 Hz filter.
+- **Contest and DX:**
+  - callsign, RST and serial number filled in automatically from the decoded text;
+  - **Super Check Partial**: callsigns not in the database are underlined, with suggestions; the file can be updated from the app;
+  - dupe check per band;
+  - country, CQ zone, beam heading and distance from your locator;
+  - rotator control via Hamlib rotctld (short path / long path).
+- **Radio and keyer:** zero-beat (double-click the waterfall: the radio moves to that station), ESM, automatic CQ, keyer speed that follows the station you hear.
+- **Pile-up text history**: a box for each station, at its frequency, with its last words; callsigns are clickable.
+- **Update notice** at start-up when a newer release is on GitHub.
 
 ## What's new in 1.6.1 (Windows)
 
@@ -108,6 +142,10 @@ Measured on a recorded QSO with QRM at 610 and 870 Hz, fed to the app as its aud
 - Interactive **waterfall**: click to move the decoding passband, scroll to fine-tune
 - **Pileup mode** to decode several signals at the same time, with adjustable waterfall speed
 - Choice of decoder model: **Original DeepCW** or **Contest** (retrained on simulated contest CW)
+- **Automatic text correction** and a **new line with UTC time** for each station
+- **Sharp** or **classic** waterfall
+- **Contest and DX tools**: auto-filled exchange, Super Check Partial, dupes, country/beam heading, rotator control
+- **Windows: Log4OM, HRD Logbook, N1MM Logger+** and other loggers over UDP
 - Choice of inference engine: **WASM** or **WebGPU**
 - Modern dark UI with a large area for decoded text
   - **A- / A+** and **9 colours** for the decoded text (*Settings › Appearance*)
@@ -118,12 +156,8 @@ Measured on a recorded QSO with QRM at 610 and 870 Hz, fed to the app as its aud
 
 ## Requirements
 
-- Mac with Apple Silicon (arm64), recent macOS
+- Mac with Apple Silicon (arm64), recent macOS, or Windows 10/11 64-bit
 - An audio input carrying the receiver audio (e.g. the radio's built-in USB audio codec)
-
-## Download
-
-**[⬇ CW-DECODER-1.5.0-mac-arm64.zip](https://github.com/iu6cws/CW-DECODER-mac-arm64-windows/releases/latest/download/CW-DECODER-1.5.0-mac-arm64.zip)** (≈130 MB, macOS Apple Silicon) – or see all [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64-windows/releases)
 
 ## Installation
 
@@ -188,13 +222,15 @@ mac-LEGGIMI.txt        Quick guide (Italian)
 docs/screenshot.png    Screenshot
 ```
 
-A Windows 64-bit build of the same app is also available (named *DeepCW*).
+The Windows 64-bit build has the same layout in the `CW DECODER-win32-x64` folder (`resources/app`), with `netlog.js` for the UDP logger link.
 
 ## Credits & license
 
 - **DeepCW** – https://github.com/e04/web-deep-cw-decoder – MIT License, © 2026 e04
 - **HamNoise** – https://github.com/e04/HamNoise – MIT License, © 2026 e04
-- Desktop packaging, UI changes and Italian/English localization by **IU6CWS**
+- Country data: cty.dat by AD1C (country-files.com). Super Check Partial: supercheckpartial.com
+- Some 1.8.0 ideas (word splitting, a new line per station, the S/N measurement) were inspired by **CW Shack** by YO6UI. They were reimplemented from scratch for the neural decoder; no code was copied.
+- Desktop packaging, contest/keyer/logging features, the Contest model and Italian/English localization by **IU6CWS**
 
 This project is distributed under the MIT License. See the license files included in the app bundle.
 

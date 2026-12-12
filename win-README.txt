@@ -1,4 +1,4 @@
-CW DECODER for Windows (64-bit) - version 1.6.1
+CW DECODER for Windows (64-bit) - version 1.8.0
 IU6CWS - based on DeepCW + HamNoise
 ===============================================
 
