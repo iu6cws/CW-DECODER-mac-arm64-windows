@@ -1,5 +1,7 @@
 # CW DECODER for macOS (Apple Silicon) and Windows (x64)
 
+▶️ **Video:** [CW DECODER on YouTube](https://youtu.be/le_3JzxnZ1A)
+
 **CW DECODER** is a desktop app for Mac computers with Apple Silicon (M1–M4) and for 64-bit Windows 10/11 PCs that decodes Morse code (CW) in real time from your radio's USB audio interface. It combines two open-source projects by e04:
 
 - **[DeepCW](https://github.com/e04/web-deep-cw-decoder)** – a neural-network CW decoder
